@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Loan Eligibility & Fraud Detection System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Smart Loan Eligibility and Fraud Detection System (AI-Based)</h1>
+        <p class="subtitle">Bank Credit & Risk Review Interface</p>
+      </div>
+      <div class="role-badge">Role: Loan / Risk Officer</div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left Column: Loan Application Form -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Loan Application Input</h2>
+        <div class="sample-actions">
+          <button type="button" class="btn-outline" id="sampleGood">Low-Risk Sample</button>
+          <button type="button" class="btn-outline" id="sampleFraud">High-Risk Sample</button>
+        </div>
+      </div>
+
+      <form id="loanForm" novalidate>
+        <div class="form-group">
+          <label for="applicantName">Applicant Full Name</label>
+          <input type="text" id="applicantName" placeholder="e.g., Bilal Ahmed" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="monthlyIncome">Monthly Income (PKR)</label>
+            <input type="number" id="monthlyIncome" placeholder="e.g., 150000" min="10000" required />
+          </div>
+
+          <div class="form-group">
+            <label for="monthlyDebt">Existing Monthly Debt (PKR)</label>
+            <input type="number" id="monthlyDebt" placeholder="e.g., 20000" min="0" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="creditScore">Credit Score (300–850)</label>
+            <input type="number" id="creditScore" placeholder="e.g., 720" min="300" max="850" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loanAmount">Requested Loan (PKR)</label>
+            <input type="number" id="loanAmount" placeholder="e.g., 1200000" min="50000" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tenureMonths">Tenure (Months)</label>
+            <input type="number" id="tenureMonths" placeholder="e.g., 36" min="6" max="120" required />
+          </div>
+
+          <div class="form-group">
+            <label for="recentApps">Apps in Last 30 Days</label>
+            <input type="number" id="recentApps" placeholder="e.g., 1" min="0" max="20" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="docMismatch" />
+            <span>Income / ID document inconsistency flag detected</span>
+          </label>
+        </div>
+
+        <p id="formError" class="error-text" aria-live="polite"></p>
+        <button type="submit" class="btn-primary">Evaluate Eligibility & Fraud Risk</button>
+      </form>
+    </section>
+
+    <!-- Right Column: Dual Assessment & Explainability -->
+    <section class="results-col">
+      <div class="card">
+        <h2>1. Loan Eligibility Assessment</h2>
+        <div id="eligibilityStatus" class="status-pill neutral">Awaiting Evaluation</div>
+        <p id="eligibilitySummary" class="muted">Submit applicant details to calculate repayment capacity and eligibility.</p>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <span>Eligibility Score</span>
+            <strong id="eligibilityScore">--</strong>
+          </div>
+          <div class="metric-box">
+            <span>Est. Monthly EMI</span>
+            <strong id="estimatedEmi">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Fraud Detection Assessment</h2>
+        <div id="fraudStatus" class="status-pill neutral">Awaiting Evaluation</div>
+        <p id="fraudSummary" class="muted">Checks anomalous ratios, rapid applications, and document mismatch signals.</p>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <span>Fraud Risk Score</span>
+            <strong id="fraudScore">--</strong>
+          </div>
+          <div class="metric-box">
+            <span>Queue Routing</span>
+            <strong id="queueRoute">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Key Decision Factors (Explainability)</h2>
+        <ul id="factorList" class="factor-list">
+          <li class="muted">Top contributing factors will appear here after evaluation.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
